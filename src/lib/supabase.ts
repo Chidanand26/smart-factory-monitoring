@@ -1,6 +1,15 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = 'https://pzfwpfwotjwufrknbmjq.supabase.co';
-const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB6ZndwZndvdGp3dWZya25ibWpxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4NjIwNjksImV4cCI6MjA5NTQzODA2OX0.pKeSf4Z4xcc-W_gVbv7kX7e2ihIQ7tUoKq9_wzn6_EM';
+// Credentials are read from environment variables (see .env.example).
+// Copy .env.example to .env and set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error(
+    'Missing Supabase environment variables. Copy .env.example to .env and set ' +
+      'VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.',
+  );
+}
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);

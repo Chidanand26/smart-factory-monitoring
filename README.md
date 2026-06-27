@@ -172,6 +172,8 @@ cp .env.example .env
 # then edit .env with your own values
 ```
 
+> **Note:** Supabase credentials are **not hardcoded** — `src/lib/supabase.ts` reads them from the environment and throws a clear error if `VITE_SUPABASE_URL` or `VITE_SUPABASE_ANON_KEY` is missing. Set them in `.env` before running.
+
 Environment variables (see `.env.example`):
 
 | Variable | Used by | Description |
